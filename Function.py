@@ -381,3 +381,54 @@ def divide_finally(a,b):
 divide_finally(1, 2)
 divide_finally(10, 0)
 '''
+import mysql.connector
+from mysql.connector import Error
+
+try:
+    connection = mysql.connector.connect (
+        host = 'localhost',
+        username='root',
+        password = 'root',
+        database='vansh'
+
+    )
+    if connection.is_connected():
+        print("Database Connected")
+
+except Error as e:
+    print(e)
+
+cursor = connection.cursor()
+database_create = "CREATE DATABASE IF NOT EXISTS Project"
+# database_remove = ("DROP DATABASE Project")
+cursor.execute(database_create)
+# cursor.execute(database_remove)
+
+table_creation = """
+CREATE TABLE IF NOT EXISTS Student(
+    id  INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    salary DECIMAL(10,2),
+    addmission_date DATE
+)
+"""
+cursor.execute(table_creation)
+
+insert_querry = """
+INSERT INTO Student (name, salary, addmission_date)
+VALUES
+    ('Anuj', 149000.00,'2026-12-07','Dehradun'),
+    ('Vansh', 112000.00, '2026-07-07','Grugram')
+
+"""
+# table_drop = "DROP TABLE Student"
+
+# cursor.execute("SELECT * FROM Student")
+# for row in cursor.fetchall():
+#     print(row)
+
+# cursor.execute(insert_querry)
+cursor.execute("ALTER TABLE Student add column city varchar(50)")
+connection.commit()
+print("Done")
+
