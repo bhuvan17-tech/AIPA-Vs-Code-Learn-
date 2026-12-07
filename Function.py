@@ -415,7 +415,7 @@ CREATE TABLE IF NOT EXISTS Student(
 cursor.execute(table_creation)
 
 insert_querry = """
-INSERT INTO Student (name, salary, addmission_date)
+INSERT INTO Student (name, salary, addmission_date,city)
 VALUES
     ('Anuj', 149000.00,'2026-12-07','Dehradun'),
     ('Vansh', 112000.00, '2026-07-07','Grugram')
@@ -427,8 +427,8 @@ VALUES
 # for row in cursor.fetchall():
 #     print(row)
 
-# cursor.execute(insert_querry)
-cursor.execute("ALTER TABLE Student add column city varchar(50)")
+cursor.execute(insert_querry)
+# cursor.execute("ALTER TABLE Student add column city varchar(50)")
 connection.commit()
 print("Done")
 
