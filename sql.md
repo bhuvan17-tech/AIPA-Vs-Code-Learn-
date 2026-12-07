@@ -11,6 +11,19 @@ CREATE TABLE IF NOT EXISTS Student(
 )
 """
 cursor.execute(table_creation)
+insert_querry = """
+INSERT INTO Student (name, salary, addmission_date)
+VALUES
+    ('Anuj', 149000.00,'2026-12-07')
+"""
+cursor.execute(insert_querry)
+connection.commit()
+
+table_drop = "DROP TABLE Student"
+
+cursor.execute("SELECT * FROM Student")
+for row in cursor.fetchall():
+    print(row)
 
 Windows Powershell
 
@@ -19,3 +32,5 @@ Enter password = root
 show database
 use vansh
 desc student
+SELECT * FROM STUDENT;
+SELECT * FROM STUDENT where not city <=> NULL;
