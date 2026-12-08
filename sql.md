@@ -31,6 +31,7 @@ mysql -u root -p
 Enter password = root
 show database
 use vansh
-desc student
+desc student;
+show tables;
 SELECT * FROM STUDENT;
 SELECT * FROM STUDENT where not city <=> NULL;

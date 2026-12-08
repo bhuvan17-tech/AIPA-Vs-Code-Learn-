@@ -1,4 +1,5 @@
-'''print("Hello")
+'''
+print("Hello")
 print("="*20)
 print("Welcome to Python")
 print("="*20)
@@ -52,12 +53,16 @@ Salary_declare_for_Team_B = float(input("Write the value of Salary_declare_for_T
 Total = Salary_declare_for_Team_A + Salary_declare_for_Team_B                                               # Agar aise hi terminal me output "str" me aayega.
 print("Total salary- ",Total)          #iske "int" result ke liye user ko num_one ki value rakhte smay int() function ka use krna hoga.
 a = int(69.69)
-print(type(a))'''
-'''num_one = int(input("Wrte a value: "))
+print(type(a))
+'''
+'''
+num_one = int(input("Wrte a value: "))
 num_two = 69
 Total = num_one + num_two
-print("Type of this value is: ", str(type(Total)) + "This is the answer: ",Total)'''
-'''a = 1 
+print("Type of this value is: ", str(type(Total)) + "This is the answer: ",Total)
+'''
+'''
+a = 1 
 b = 1                    # (=) Single equal to for assign operator (==) Double equal to known as comparision
 print(a == b)            # (==) (is) sign for check the value is the same or not either given same result 'True' Result is not same given 'False'
 a = 2
@@ -74,7 +79,8 @@ b = 11
 print(a < b)             # (<)  This sign for given b variabel a variable se less h to 'True' nhi 'False
 a = 3
 b = 11
-print(a <= b)            # (<=) This sign for given b variabel a variable se less or equal h to 'True' nhi to 'False'''
+print(a <= b)            # (<=) This sign for given b variabel a variable se less or equal h to 'True' nhi to 'False
+'''
 '''print(ord(" "))'''
 '''a = 10 
 print(a > 5 or ((a > 11 and a == 20)and a >= 10))'''
@@ -508,10 +514,11 @@ count = 0
 while count < 30 :
     count += 1
     if count % 3 == 0 :
-        continue
+     continue
     print(count)
 '''
 '''
+
 count = 0
 while count < 20 :
     count += 1
@@ -1035,3 +1042,129 @@ checkout(UPI(), input("Enter the amount if you pay with UPI either type zero. ")
 print()
 checkout(Cash(), input("Enter the amount if you pay with Cash either type zero. "))
 '''
+
+# a = int(input("enter a number :"))
+# if a % 2 == 0:
+#     print(f"number is even :")
+# else:
+#     print(f"number is odd  :")
+
+# for i in range (1,20):
+#     if  i% 2==0 :
+#      print(i,"number is even")
+#     else:
+#        print(i,"number is odd")
+
+# def greet():
+#     a = 3
+#     print("Hello")
+
+# def greet2():
+#     b = 4
+#     print('hello2')
+
+
+# class Greet:
+#     a = 3
+#     b = 4
+
+#     def greet(self):
+#         print("Hello")
+
+#     def greet2(self):
+#         print('hello2')
+#         print(Greet.a + Greet.b)
+
+# vansh = Greet()
+# vansh.greet()
+# vansh.greet2()
+
+# Q21. List filtering with loops (5 marks)
+# Given the list of numbers below, write a Python program that iterates through it and prints the numbers that satisfy these conditions:
+
+# 1. The number must be divisible by 5.
+# 2. If the number is greater than 150, skip it and move to the next number.
+# 3. If the number is greater than 500, stop the loop entirely.
+'''
+numbers = [12, 75, 150, 180, 145, 525,50] 
+
+for i in numbers:
+    if i % 5 == 0:
+        print(i)
+    for i in numbers:
+        if i > 150:
+         continue
+        print(i)
+    for i in numbers:
+        if i > 500:
+         break
+        print(i)
+
+# num = int(input("Enter a number: "))
+# if num % 2 == 0:
+#     print("Even")
+# else:
+#     print("Odd")
+
+
+# Q22 (b). Prime number check (3 marks)
+# Write a Python program that accepts a number and uses a for loop to check whether it is a prime number. Use break to stop the loop once a factor is found.
+
+'''
+'''
+numbers = [12, 75, 1, 180, 145, 525,50,2] 
+
+for num in numbers:
+    for i in range(2, num):
+        if num % i == 0:
+            print("Not a prime number")
+            break
+        else:
+            print("prime")
+       
+'''
+
+# Shape ascending and descending trianle code Function
+def shape():
+    n = 4
+    for i in range(1, n+1):
+        for s in range(0, n-i):
+            print(" ", end="")
+        for j in range(1, i+1):
+            print(j, end="")
+        for j in range(i-1, 0, -1):
+            print(j, end="")
+        print()
+
+# shape()
+
+#For second largest find Code Function
+def second_largest():
+    numbers = [12,2,52,25,6,67,53,9,14,41,99]
+    first = second = None
+    for x in numbers:
+        if first is None or x > first:
+            second = first
+            first = x
+        elif x != first and (second is None or x > second):
+            second = x
+        return second
+
+
+# For valid password Code Function
+def valid_password(pw:int) -> bool:
+    if len(pw) < 8 or " " in pw:
+        return False
+    has_upper = has_lower = has_digit = False
+    for ch in pw: 
+        if ch.isupper():
+            has_upper = True
+        elif ch.islower():
+            has_lower = True
+        elif ch.isdigit():
+            has_digit = True
+
+    return has_digit and has_lower and has_upper
+
+pw = 'Vansh@123'
+print(valid_password(pw))

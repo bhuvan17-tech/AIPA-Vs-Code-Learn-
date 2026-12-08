@@ -381,11 +381,12 @@ def divide_finally(a,b):
 divide_finally(1, 2)
 divide_finally(10, 0)
 '''
+
 import mysql.connector
 from mysql.connector import Error
 
 try:
-    connection = mysql.connector.connect (
+    connection = mysql1.connector.connect (
         host = 'localhost',
         username='root',
         password = 'root',
@@ -428,7 +429,21 @@ VALUES
 #     print(row)
 
 cursor.execute(insert_querry)
-# cursor.execute("ALTER TABLE Student add column city varchar(50)")
+# cursor.execute("ALTER TABLE Student add column city varchar(50)")                       # for alter function use for change column and table upper change
 connection.commit()
 print("Done")
 
+update_value = """
+UPDATE Student
+SET name = 'Charlie Chaipleen'
+WHERE ID = 2
+"""
+cursor.execute(update_value)
+connection.commit()
+
+update_salary_value = """
+UPDATE Student 
+SET 
+"""
+cursor.execute(update_value)
+connection.commit()
