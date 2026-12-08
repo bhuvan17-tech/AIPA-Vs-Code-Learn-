@@ -113,3 +113,77 @@ num = input("Enter a number for reversed : ")
 reverse = num[::-1]
 print(f"The reverse number is: {reverse}")
 '''
+# class family:
+#     def Grandfather(self):
+#         self.name="1234656"
+#         print(type(self.name))
+
+# o=family()
+# o.Grandfather()
+
+
+
+
+
+
+
+
+
+# Student_Name = input("Enter student name :")
+# Course_name = input("Enrer course name :")
+# Tuition_fee = float(input("Enter tuition fee :"))
+# num_Subjects = int(input("Enter number of subjects :"))
+
+# lab_fee = 2500
+# discount_rate = 0.10
+# eligible_scholarship = (Tuition_fee > 40000) and (num_Subjects > 4 )
+
+# Scholarship_discount = (Tuition_fee * discount_rate) if eligible_scholarship else 0  
+# total_fee = Tuition_fee + lab_fee - Scholarship_discount
+
+# print(f"Student Name: {Student_Name}")
+# print(f"Course Name: {Course_name}")
+# print(f"number of Subjects: {num_Subjects}")
+# print(f"Tuition Fee: {Tuition_fee:.2f}")
+# print(f"Lab Fee: {lab_fee:.2f}")
+# print(f"Is Eligible for Scholarship: {eligible_scholarship}")
+# print(f"Scholarship Discount: {Scholarship_discount:.2f}")
+# print(f"Total Fee: {total_fee:.2f}")
+
+
+
+
+# # STUDENT FEE CALCULATOR
+# student_name = input("Enter Student Name: ")
+# course_name = input("Enter Course Name: ")
+# tuition_fee = float(input("Enter Tuition Fee: "))
+# number_of_subjects = int(input("Enter Number of Subjects: "))
+
+# # FIXED LAB FEE
+
+# lab_fee = 2500
+
+# # SCHOLARSHIP ELIGIBILITY AND DISCOUNT CALCULATION
+
+# scholarship_discount = tuition_fee * 10 / 100
+
+# scholarship_eligible = (tuition_fee > 40000) and (number_of_subjects > 4)
+
+# total_fee = tuition_fee + lab_fee
+
+# if scholarship_eligible:
+#     final_fee = total_fee - scholarship_discount
+# else:
+#     final_fee = total_fee
+#     scholarship_discount = 0
+
+# # PRINTING STUDENT FEE DETAILS 
+
+# print("\n==student Fee Details==)")
+# print(f"Student Name       : {student_name}")
+# print(f"Course Name        : {course_name}")
+# print(f"Tuition Fee        : Rs. {tuition_fee:.2f}")
+# print(f"Laboratory Fee     : Rs. {lab_fee:.2f}")
+# print(f"Scholarship Discount: Rs. {scholarship_discount:.2f}")
+# print(f"Scholarship Eligible: {scholarship_eligible}")
+# print(f"Final Fee : Rs. {final_fee:.2f}")
