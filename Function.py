@@ -386,7 +386,7 @@ import mysql.connector
 from mysql.connector import Error
 
 try:
-    connection = mysql1.connector.connect (
+    connection = mysql.connector.connect (
         host = 'localhost',
         username='root',
         password = 'root',
