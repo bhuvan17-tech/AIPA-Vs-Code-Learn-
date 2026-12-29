@@ -381,7 +381,7 @@ def divide_finally(a,b):
 divide_finally(1, 2)
 divide_finally(10, 0)
 '''
-
+'''
 import mysql.connector
 from mysql.connector import Error
 
@@ -447,3 +447,101 @@ SET
 """
 cursor.execute(update_value)
 connection.commit()
+'''
+"""
+# Function to check Prime Number
+def is_prime(n):
+    if n <= 1:
+        return False
+
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+
+    return True
+
+
+# Function to check Palindrome Number
+def is_palindrome(n):
+    if n < 0:
+        return False
+
+    if str(n) == str(n)[::-1]:
+        return True
+    else:
+        return False
+
+
+# Function to find Factorial using Recursion
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+
+# Function to find Sum of Digits
+def sum_digits(n):
+    total = 0
+
+    while n > 0:
+        digit = n % 10
+        total = total + digit
+        n = n // 10
+
+    return total
+
+
+# Function to check Armstrong Number
+def is_armstrong(n):
+    digits = str(n)
+    power = len(digits)
+    total = 0
+
+    for digit in digits:
+        total = total + int(digit) ** power
+
+    return total == n
+
+
+# Main Program
+num = int(input("Enter a number: "))
+
+if is_prime(num):
+    print("Prime Number")
+else:
+    print("Not a Prime Number")
+
+if is_palindrome(num):
+    print("Palindrome Number")
+else:
+    print("Not a Palindrome Number")
+
+if num >= 0:
+    print("Factorial:", factorial(num))
+else:
+    print("Factorial is not defined for negative numbers")
+
+print("Sum of Digits:", sum_digits(abs(num)))
+
+if is_armstrong(num):
+    print("Armstrong Number")
+else:
+    print("Not an Armstrong Number")
+"""
+import numpy as np
+a = np.array([1,2,3]) # single list 1D
+print(a.ndim) #dimention of array
+print(a.size) # total elements
+print(a.shape) # (row,column)
+
+b = np.array([[1,2,3],[4,5,6]]) # list of list 2D
+print(b.ndim)
+print(b.size)
+print(b.shape)
+
+c = np.array([[[1,4,7,],[2,5,8],[3,6,9]]]) # list of list of list 3D
+print(c.ndim)
+print(c.size)
+print(c.shape)
+
