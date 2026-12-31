@@ -529,6 +529,7 @@ if is_armstrong(num):
 else:
     print("Not an Armstrong Number")
 """
+"""
 import numpy as np
 a = np.array([1,2,3]) # single list 1D
 print(a.ndim) #dimention of array
@@ -544,4 +545,67 @@ c = np.array([[[1,4,7,],[2,5,8],[3,6,9]]]) # list of list of list 3D
 print(c.ndim)
 print(c.size)
 print(c.shape)
+"""
 
+import os
+from threading import Timer
+
+TIMEOUT = 30
+
+
+def deposite(balance, amount) -> float:
+    if amount <= 0:
+        print("Negative amount and Zero amount is not allowed")
+    else:
+        balance += amount
+        print(f"The current balance is {balance}")
+    return balance
+
+def withdraw(balance, amount) -> float:
+    if amount <= 0:
+        print("Withdrwal is not possible due to negative or zero amount")
+    elif amount %  100 != 0:
+        print('Amount must the multiple of 100')
+    elif balance - amount <= 500:
+        print("The remaining amount cannot be lesser than 500")
+    else:
+        balance -= amount
+        print( f'The remaining balance is {balance}')
+    return balance
+
+def on_timeout():
+    print("\nSession timed out due to inactivity", flush=True)
+    os._exit(0)
+
+def time_out(prompt):
+    timer = Timer(TIMEOUT, on_timeout)
+    timer.start()
+    try:
+        return input(prompt)
+    finally:
+        timer.cancel()
+
+
+balance = 5000
+invalid_choice = 0
+while True:
+    print("\n 1. Check Balance 2. Deposite 3. Withdrawl 4. Exit")
+    choice = int(time_out('Enter your choice: '))
+
+    if choice == 1:
+        print("The current balance is: ", balance)
+    elif choice == 2:
+        amount = int(time_out("Enter the amount you want to deposite: "))
+        balance = deposite(balance, amount)
+    elif choice == 3:
+        amount = int(time_out("Enter the amount you want to withdraw: "))
+        balance = withdraw(balance, amount)
+    elif choice == 4:
+        print("Thank you")
+        break
+    else:
+        invalid_choice += 1
+        print("This is an invalid choice")
+        if invalid_choice == 3:
+            print("Exiting")
+            break
